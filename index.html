@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub - Learning Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .notification {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg border-b-4 border-blue-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">M</span>
+                        </div>
+                        <span class="ml-3 text-2xl font-bold text-gray-800">Smart Verse</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="userInfo" class="hidden items-center space-x-4">
+                        <div class="relative">
+                            <button id="notificationBtn" class="p-2 text-gray-600 hover:text-blue-600 relative">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM10.07 2.82l3.93 3.93-3.93 3.93-3.93-3.93 3.93-3.93z"></path>
+                                </svg>
+                                <span id="notificationCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                            </button>
+                        </div>
+                        <span id="welcomeText" class="text-gray-700 font-medium"></span>
+                        <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            Logout
+                        </button>
+                    </div>
+                    <div id="authButtons" class="flex space-x-2">
+                        <button id="loginBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            Login
+                        </button>
+                        <button id="registerBtn" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            Register
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Welcome Section -->
+        <section id="welcomeSection" class="text-center mb-12 fade-in">
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">Welcome to Smart Verse</h1>
+            <p class="text-xl text-gray-600 mb-8">Your comprehensive Learning Management System</p>
+            <div class="grid md:grid-cols-3 gap-8 mt-12">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Course Management</h3>
+                    <p class="text-gray-600">Create and manage courses with ease</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Assignment Tracking</h3>
+                    <p class="text-gray-600">Submit and grade assignments efficiently</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Student Progress</h3>
+                    <p class="text-gray-600">Monitor and track learning progress</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="hidden fade-in">
+            <!-- Student Dashboard -->
+            <div id="studentDashboard" class="hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800">Student Dashboard</h2>
+                    <button id="browseCoursesBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        Browse Courses
+                    </button>
+                </div>
+
+                <!-- Student Stats -->
+                <div class="grid md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Enrolled Courses</p>
+                                <p id="enrolledCount" class="text-2xl font-bold text-blue-600">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Pending Assignments</p>
+                                <p id="pendingAssignments" class="text-2xl font-bold text-orange-600">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Average Grade</p>
+                                <p id="averageGrade" class="text-2xl font-bold text-green-600">--</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Completed</p>
+                                <p id="completedAssignments" class="text-2xl font-bold text-purple-600">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Courses -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                    <h3 class="text-xl font-semibold mb-4">My Courses</h3>
+                    <div id="myCoursesList" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">No courses enrolled yet. Browse available courses to get started!</p>
+                    </div>
+                </div>
+
+                <!-- Recent Assignments -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">Recent Assignments</h3>
+                    <div id="recentAssignments" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">No assignments yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teacher Dashboard -->
+            <div id="teacherDashboard" class="hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800">Teacher Dashboard</h2>
+                    <button id="createCourseBtn" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        Create Course
+                    </button>
+                </div>
+
+                <!-- Teacher Stats -->
+                <div class="grid md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">My Courses</p>
+                                <p id="teacherCourseCount" class="text-2xl font-bold text-blue-600">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Total Students</p>
+                                <p id="totalStudents" class="text-2xl font-bold text-green-600">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Assignments</p>
+                                <p id="totalAssignments" class="text-2xl font-bold text-purple-600">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Pending Grades</p>
+                                <p id="pendingGrades" class="text-2xl font-bold text-orange-600">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Courses -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                    <h3 class="text-xl font-semibold mb-4">My Courses</h3>
+                    <div id="teacherCoursesList" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">No courses created yet. Create your first course to get started!</p>
+                    </div>
+                </div>
+
+                <!-- Recent Submissions -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">Recent Submissions</h3>
+                    <div id="recentSubmissions" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">No submissions yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Browse Section -->
+        <section id="courseBrowseSection" class="hidden fade-in">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">Available Courses</h2>
+                <button id="backToDashboard" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                    Back to Dashboard
+                </button>
+            </div>
+            <div id="coursesList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Courses will be populated here -->
+            </div>
+        </section>
+
+        <!-- Course Detail Section -->
+        <section id="courseDetailSection" class="hidden fade-in">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 id="courseDetailTitle" class="text-3xl font-bold text-gray-800 mb-2"></h2>
+                        <p id="courseDetailDescription" class="text-gray-600 mb-4"></p>
+                        <div class="flex items-center space-x-4 text-sm text-gray-500">
+                            <span id="courseDetailDuration"></span>
+                            <span id="courseDetailInstructor"></span>
+                            <span id="courseDetailStudents"></span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button id="backToCourses" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            Back
+                        </button>
+                        <button id="enrollBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors hidden">
+                            Enroll
+                        </button>
+                        <button id="createAssignmentBtn" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg transition-colors hidden">
+                            Create Assignment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course Tabs -->
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="flex space-x-8">
+                        <button class="course-tab active py-2 px-1 border-b-2 border-blue-500 text-blue-600 font-medium" data-tab="assignments">
+                            Assignments
+                        </button>
+                        <button class="course-tab py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="students">
+                            Students
+                        </button>
+                        <button class="course-tab py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="grades">
+                            Grades
+                        </button>
+                        <button class="course-tab py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="discussion">
+                            Discussion
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Tab Content -->
+                <div id="assignmentsTab" class="tab-content">
+                    <div id="assignmentsList" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">No assignments yet.</p>
+                    </div>
+                </div>
+
+                <div id="studentsTab" class="tab-content hidden">
+                    <div id="studentsList" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">No students enrolled yet.</p>
+                    </div>
+                </div>
+
+                <div id="gradesTab" class="tab-content hidden">
+                    <div id="gradesList" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">No grades available yet.</p>
+                    </div>
+                </div>
+
+                <div id="discussionTab" class="tab-content hidden">
+                    <div class="mb-6">
+                        <div class="flex space-x-4">
+                            <input type="text" id="discussionInput" placeholder="Start a discussion..." class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <button id="postDiscussion" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors">
+                                Post
+                            </button>
+                        </div>
+                    </div>
+                    <div id="discussionList" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">No discussions yet. Start the conversation!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Login</h2>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label for="loginEmail" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" id="loginEmail" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-6">
+                    <label for="loginPassword" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="loginPassword" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg transition-colors">
+                        Login
+                    </button>
+                    <button type="button" id="cancelLogin" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-2 rounded-lg transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Register</h2>
+            <form id="registerForm">
+                <div class="mb-4">
+                    <label for="registerName" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" id="registerName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label for="registerEmail" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" id="registerEmail" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label for="registerPassword" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="registerPassword" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-6">
+                    <label for="registerRole" class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                    <select id="registerRole" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Select Role</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+                </div>
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transition-colors">
+                        Register
+                    </button>
+                    <button type="button" id="cancelRegister" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-2 rounded-lg transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Course Modal -->
+    <div id="createCourseModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Create Course</h2>
+            <form id="createCourseForm">
+                <div class="mb-4">
+                    <label for="courseTitle" class="block text-sm font-medium text-gray-700 mb-2">Course Title</label>
+                    <input type="text" id="courseTitle" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label for="courseDescription" class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                    <textarea id="courseDescription" required rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                </div>
+                <div class="mb-6">
+                    <label for="courseDuration" class="block text-sm font-medium text-gray-700 mb-2">Duration (weeks)</label>
+                    <input type="number" id="courseDuration" required min="1" max="52" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transition-colors">
+                        Create Course
+                    </button>
+                    <button type="button" id="cancelCreateCourse" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-2 rounded-lg transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Assignment Modal -->
+    <div id="createAssignmentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Create Assignment</h2>
+            <form id="createAssignmentForm">
+                <div class="mb-4">
+                    <label for="assignmentTitle" class="block text-sm font-medium text-gray-700 mb-2">Assignment Title</label>
+                    <input type="text" id="assignmentTitle" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label for="assignmentDescription" class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                    <textarea id="assignmentDescription" required rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                </div>
+                <div class="mb-4">
+                    <label for="assignmentDueDate" class="block text-sm font-medium text-gray-700 mb-2">Due Date</label>
+                    <input type="date" id="assignmentDueDate" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-6">
+                    <label for="assignmentPoints" class="block text-sm font-medium text-gray-700 mb-2">Total Points</label>
+                    <input type="number" id="assignmentPoints" required min="1" max="1000" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transition-colors">
+                        Create Assignment
+                    </button>
+                    <button type="button" id="cancelCreateAssignment" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-2 rounded-lg transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Submit Assignment Modal -->
+    <div id="submitAssignmentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Submit Assignment</h2>
+            <form id="submitAssignmentForm">
+                <div class="mb-4">
+                    <label for="submissionText" class="block text-sm font-medium text-gray-700 mb-2">Your Submission</label>
+                    <textarea id="submissionText" required rows="6" placeholder="Enter your assignment submission here..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                </div>
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg transition-colors">
+                        Submit
+                    </button>
+                    <button type="button" id="cancelSubmitAssignment" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-2 rounded-lg transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Grade Assignment Modal -->
+    <div id="gradeAssignmentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Grade Assignment</h2>
+            <div id="submissionContent" class="mb-4 p-4 bg-gray-50 rounded-lg">
+                <!-- Submission content will be displayed here -->
+            </div>
+            <form id="gradeAssignmentForm">
+                <div class="mb-4">
+                    <label for="assignmentGrade" class="block text-sm font-medium text-gray-700 mb-2">Grade (out of <span id="maxPoints"></span> points)</label>
+                    <input type="number" id="assignmentGrade" required min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-6">
+                    <label for="gradeFeedback" class="block text-sm font-medium text-gray-700 mb-2">Feedback</label>
+                    <textarea id="gradeFeedback" rows="3" placeholder="Optional feedback for the student..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                </div>
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transition-colors">
+                        Submit Grade
+                    </button>
+                    <button type="button" id="cancelGradeAssignment" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-2 rounded-lg transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notifications" class="fixed top-4 right-4 z-50 space-y-2">
+        <!-- Notifications will appear here -->
+    </div>
+
+    <script>
+        // Application State
+        let currentUser = null;
+        let courses = [];
+        let assignments = [];
+        let enrollments = [];
+        let submissions = [];
+        let grades = [];
+        let discussions = [];
+        let currentCourse = null;
+        let currentAssignment = null;
+        let currentSubmission = null;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            loadSampleData();
+        });
+
+        function initializeApp() {
+            // Check if user is logged in (simulate with localStorage)
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            } else {
+                showWelcome();
+            }
+        }
+
+        function setupEventListeners() {
+            // Auth buttons
+            document.getElementById('loginBtn').addEventListener('click', () => showModal('loginModal'));
+            document.getElementById('registerBtn').addEventListener('click', () => showModal('registerModal'));
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+
+            // Modal cancel buttons
+            document.getElementById('cancelLogin').addEventListener('click', () => hideModal('loginModal'));
+            document.getElementById('cancelRegister').addEventListener('click', () => hideModal('registerModal'));
+            document.getElementById('cancelCreateCourse').addEventListener('click', () => hideModal('createCourseModal'));
+            document.getElementById('cancelCreateAssignment').addEventListener('click', () => hideModal('createAssignmentModal'));
+            document.getElementById('cancelSubmitAssignment').addEventListener('click', () => hideModal('submitAssignmentModal'));
+            document.getElementById('cancelGradeAssignment').addEventListener('click', () => hideModal('gradeAssignmentModal'));
+
+            // Forms
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            document.getElementById('createCourseForm').addEventListener('submit', handleCreateCourse);
+            document.getElementById('createAssignmentForm').addEventListener('submit', handleCreateAssignment);
+            document.getElementById('submitAssignmentForm').addEventListener('submit', handleSubmitAssignment);
+            document.getElementById('gradeAssignmentForm').addEventListener('submit', handleGradeAssignment);
+
+            // Navigation
+            document.getElementById('browseCoursesBtn').addEventListener('click', showCourseBrowse);
+            document.getElementById('createCourseBtn').addEventListener('click', () => showModal('createCourseModal'));
+            document.getElementById('backToDashboard').addEventListener('click', showDashboard);
+            document.getElementById('backToCourses').addEventListener('click', showCourseBrowse);
+
+            // Course detail buttons
+            document.getElementById('enrollBtn').addEventListener('click', enrollInCourse);
+            document.getElementById('createAssignmentBtn').addEventListener('click', () => showModal('createAssignmentModal'));
+
+            // Course tabs
+            document.querySelectorAll('.course-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => switchTab(e.target.dataset.tab));
+            });
+
+            // Discussion
+            document.getElementById('postDiscussion').addEventListener('click', postDiscussion);
+        }
+
+        function loadSampleData() {
+            // Sample courses
+            courses = [
+                {
+                    id: 1,
+                    title: "Introduction to Web Development",
+                    description: "Learn the basics of HTML, CSS, and JavaScript to build modern web applications.",
+                    duration: 12,
+                    instructor: "Dr. Sarah Johnson",
+                    instructorId: "teacher1",
+                    students: []
+                },
+                {
+                    id: 2,
+                    title: "Data Structures and Algorithms",
+                    description: "Master fundamental computer science concepts and problem-solving techniques.",
+                    duration: 16,
+                    instructor: "Prof. Michael Chen",
+                    instructorId: "teacher2",
+                    students: []
+                },
+                {
+                    id: 3,
+                    title: "Digital Marketing Fundamentals",
+                    description: "Explore modern marketing strategies and digital advertising techniques.",
+                    duration: 8,
+                    instructor: "Ms. Emily Rodriguez",
+                    instructorId: "teacher3",
+                    students: []
+                }
+            ];
+
+            // Sample assignments
+            assignments = [
+                {
+                    id: 1,
+                    courseId: 1,
+                    title: "Build a Personal Portfolio",
+                    description: "Create a responsive personal portfolio website using HTML, CSS, and JavaScript.",
+                    dueDate: "2024-02-15",
+                    points: 100,
+                    createdBy: "teacher1"
+                },
+                {
+                    id: 2,
+                    courseId: 2,
+                    title: "Implement Binary Search Tree",
+                    description: "Code a complete binary search tree with insertion, deletion, and traversal methods.",
+                    dueDate: "2024-02-20",
+                    points: 150,
+                    createdBy: "teacher2"
+                }
+            ];
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            document.getElementById(modalId).classList.add('flex');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.getElementById(modalId).classList.remove('flex');
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification p-4 rounded-lg shadow-lg text-white ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            notification.textContent = message;
+            
+            document.getElementById('notifications').appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Simulate login (in real app, this would be an API call)
+            if (email && password) {
+                currentUser = {
+                    id: email.split('@')[0],
+                    name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
+                    email: email,
+                    role: email.includes('teacher') ? 'teacher' : 'student'
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                hideModal('loginModal');
+                showDashboard();
+                showNotification('Login successful!');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const role = document.getElementById('registerRole').value;
+
+            if (name && email && password && role) {
+                currentUser = {
+                    id: email.split('@')[0],
+                    name: name,
+                    email: email,
+                    role: role
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                hideModal('registerModal');
+                showDashboard();
+                showNotification('Registration successful!');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showWelcome();
+            showNotification('Logged out successfully!');
+        }
+
+        function showWelcome() {
+            document.getElementById('welcomeSection').classList.remove('hidden');
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('courseBrowseSection').classList.add('hidden');
+            document.getElementById('courseDetailSection').classList.add('hidden');
+            
+            document.getElementById('userInfo').classList.add('hidden');
+            document.getElementById('authButtons').classList.remove('hidden');
+        }
+
+        function showDashboard() {
+            document.getElementById('welcomeSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.remove('hidden');
+            document.getElementById('courseBrowseSection').classList.add('hidden');
+            document.getElementById('courseDetailSection').classList.add('hidden');
+            
+            document.getElementById('userInfo').classList.remove('hidden');
+            document.getElementById('authButtons').classList.add('hidden');
+            document.getElementById('welcomeText').textContent = `Welcome, ${currentUser.name}`;
+
+            if (currentUser.role === 'student') {
+                document.getElementById('studentDashboard').classList.remove('hidden');
+                document.getElementById('teacherDashboard').classList.add('hidden');
+                updateStudentDashboard();
+            } else {
+                document.getElementById('teacherDashboard').classList.remove('hidden');
+                document.getElementById('studentDashboard').classList.add('hidden');
+                updateTeacherDashboard();
+            }
+        }
+
+        function showCourseBrowse() {
+            document.getElementById('welcomeSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('courseBrowseSection').classList.remove('hidden');
+            document.getElementById('courseDetailSection').classList.add('hidden');
+            
+            displayCourses();
+        }
+
+        function displayCourses() {
+            const coursesList = document.getElementById('coursesList');
+            coursesList.innerHTML = '';
+
+            courses.forEach(course => {
+                const isEnrolled = enrollments.some(e => e.studentId === currentUser.id && e.courseId === course.id);
+                const isOwner = course.instructorId === currentUser.id;
+                
+                const courseCard = document.createElement('div');
+                courseCard.className = 'bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow cursor-pointer';
+                courseCard.innerHTML = `
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">${course.title}</h3>
+                    <p class="text-gray-600 mb-4">${course.description}</p>
+                    <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                        <span>${course.duration} weeks</span>
+                        <span>By ${course.instructor}</span>
+                        <span>${course.students.length} students</span>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="view-course-btn flex-1 bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg transition-colors" data-course-id="${course.id}">
+                            View Course
+                        </button>
+                        ${currentUser.role === 'student' && !isEnrolled ? `
+                            <button class="enroll-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors" data-course-id="${course.id}">
+                                Enroll
+                            </button>
+                        ` : ''}
+                        ${isEnrolled ? '<span class="text-green-600 font-medium px-4 py-2">Enrolled</span>' : ''}
+                        ${isOwner ? '<span class="text-blue-600 font-medium px-4 py-2">Your Course</span>' : ''}
+                    </div>
+                `;
+                
+                courseCard.querySelector('.view-course-btn').addEventListener('click', () => showCourseDetail(course.id));
+                
+                const enrollBtn = courseCard.querySelector('.enroll-btn');
+                if (enrollBtn) {
+                    enrollBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        enrollInCourseById(course.id);
+                    });
+                }
+                
+                coursesList.appendChild(courseCard);
+            });
+        }
+
+        function showCourseDetail(courseId) {
+            currentCourse = courses.find(c => c.id === courseId);
+            if (!currentCourse) return;
+
+            document.getElementById('welcomeSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('courseBrowseSection').classList.add('hidden');
+            document.getElementById('courseDetailSection').classList.remove('hidden');
+
+            // Update course details
+            document.getElementById('courseDetailTitle').textContent = currentCourse.title;
+            document.getElementById('courseDetailDescription').textContent = currentCourse.description;
+            document.getElementById('courseDetailDuration').textContent = `${currentCourse.duration} weeks`;
+            document.getElementById('courseDetailInstructor').textContent = `Instructor: ${currentCourse.instructor}`;
+            document.getElementById('courseDetailStudents').textContent = `${currentCourse.students.length} students enrolled`;
+
+            // Show/hide buttons based on user role and enrollment
+            const isEnrolled = enrollments.some(e => e.studentId === currentUser.id && e.courseId === currentCourse.id);
+            const isOwner = currentCourse.instructorId === currentUser.id;
+
+            document.getElementById('enrollBtn').classList.toggle('hidden', currentUser.role !== 'student' || isEnrolled);
+            document.getElementById('createAssignmentBtn').classList.toggle('hidden', !isOwner);
+
+            // Load course content
+            loadCourseAssignments();
+            loadCourseStudents();
+            loadCourseGrades();
+            loadCourseDiscussion();
+        }
+
+        function enrollInCourse() {
+            enrollInCourseById(currentCourse.id);
+        }
+
+        function enrollInCourseById(courseId) {
+            const enrollment = {
+                id: Date.now(),
+                studentId: currentUser.id,
+                courseId: courseId,
+                enrolledAt: new Date().toISOString()
+            };
+            
+            enrollments.push(enrollment);
+            
+            // Add student to course
+            const course = courses.find(c => c.id === courseId);
+            if (course) {
+                course.students.push({
+                    id: currentUser.id,
+                    name: currentUser.name,
+                    email: currentUser.email
+                });
+            }
+            
+            showNotification('Successfully enrolled in course!');
+            
+            if (currentCourse && currentCourse.id === courseId) {
+                document.getElementById('enrollBtn').classList.add('hidden');
+                loadCourseStudents();
+            }
+            
+            displayCourses();
+            updateStudentDashboard();
+        }
+
+        function handleCreateCourse(e) {
+            e.preventDefault();
+            const title = document.getElementById('courseTitle').value;
+            const description = document.getElementById('courseDescription').value;
+            const duration = parseInt(document.getElementById('courseDuration').value);
+
+            const newCourse = {
+                id: Date.now(),
+                title: title,
+                description: description,
+                duration: duration,
+                instructor: currentUser.name,
+                instructorId: currentUser.id,
+                students: []
+            };
+
+            courses.push(newCourse);
+            hideModal('createCourseModal');
+            showNotification('Course created successfully!');
+            updateTeacherDashboard();
+            
+            // Reset form
+            document.getElementById('createCourseForm').reset();
+        }
+
+        function handleCreateAssignment(e) {
+            e.preventDefault();
+            const title = document.getElementById('assignmentTitle').value;
+            const description = document.getElementById('assignmentDescription').value;
+            const dueDate = document.getElementById('assignmentDueDate').value;
+            const points = parseInt(document.getElementById('assignmentPoints').value);
+
+            const newAssignment = {
+                id: Date.now(),
+                courseId: currentCourse.id,
+                title: title,
+                description: description,
+                dueDate: dueDate,
+                points: points,
+                createdBy: currentUser.id
+            };
+
+            assignments.push(newAssignment);
+            hideModal('createAssignmentModal');
+            showNotification('Assignment created successfully!');
+            loadCourseAssignments();
+            updateTeacherDashboard();
+            
+            // Reset form
+            document.getElementById('createAssignmentForm').reset();
+        }
+
+        function loadCourseAssignments() {
+            const courseAssignments = assignments.filter(a => a.courseId === currentCourse.id);
+            const assignmentsList = document.getElementById('assignmentsList');
+            
+            if (courseAssignments.length === 0) {
+                assignmentsList.innerHTML = '<p class="text-gray-500 text-center py-8">No assignments yet.</p>';
+                return;
+            }
+
+            assignmentsList.innerHTML = '';
+            courseAssignments.forEach(assignment => {
+                const isOwner = assignment.createdBy === currentUser.id;
+                const submission = submissions.find(s => s.assignmentId === assignment.id && s.studentId === currentUser.id);
+                const grade = grades.find(g => g.assignmentId === assignment.id && g.studentId === currentUser.id);
+                
+                const assignmentCard = document.createElement('div');
+                assignmentCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200';
+                assignmentCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-lg font-semibold text-gray-800">${assignment.title}</h4>
+                        <div class="flex items-center space-x-2 text-sm text-gray-500">
+                            <span>Due: ${new Date(assignment.dueDate).toLocaleDateString()}</span>
+                            <span>${assignment.points} pts</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">${assignment.description}</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex space-x-2">
+                            ${currentUser.role === 'student' && !submission ? `
+                                <button class="submit-assignment-btn bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors" data-assignment-id="${assignment.id}">
+                                    Submit Assignment
+                                </button>
+                            ` : ''}
+                            ${submission ? `
+                                <span class="text-green-600 font-medium">Submitted</span>
+                                ${grade ? `<span class="text-blue-600 font-medium">Grade: ${grade.score}/${assignment.points}</span>` : '<span class="text-orange-600 font-medium">Pending Grade</span>'}
+                            ` : ''}
+                            ${isOwner ? `
+                                <button class="view-submissions-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors" data-assignment-id="${assignment.id}">
+                                    View Submissions (${submissions.filter(s => s.assignmentId === assignment.id).length})
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                const submitBtn = assignmentCard.querySelector('.submit-assignment-btn');
+                if (submitBtn) {
+                    submitBtn.addEventListener('click', () => {
+                        currentAssignment = assignment;
+                        showModal('submitAssignmentModal');
+                    });
+                }
+                
+                const viewSubmissionsBtn = assignmentCard.querySelector('.view-submissions-btn');
+                if (viewSubmissionsBtn) {
+                    viewSubmissionsBtn.addEventListener('click', () => showSubmissions(assignment.id));
+                }
+                
+                assignmentsList.appendChild(assignmentCard);
+            });
+        }
+
+        function handleSubmitAssignment(e) {
+            e.preventDefault();
+            const submissionText = document.getElementById('submissionText').value;
+
+            const newSubmission = {
+                id: Date.now(),
+                assignmentId: currentAssignment.id,
+                studentId: currentUser.id,
+                studentName: currentUser.name,
+                content: submissionText,
+                submittedAt: new Date().toISOString()
+            };
+
+            submissions.push(newSubmission);
+            hideModal('submitAssignmentModal');
+            showNotification('Assignment submitted successfully!');
+            loadCourseAssignments();
+            updateStudentDashboard();
+            
+            // Reset form
+            document.getElementById('submitAssignmentForm').reset();
+        }
+
+        function showSubmissions(assignmentId) {
+            const assignmentSubmissions = submissions.filter(s => s.assignmentId === assignmentId);
+            const assignment = assignments.find(a => a.id === assignmentId);
+            
+            if (assignmentSubmissions.length === 0) {
+                showNotification('No submissions yet for this assignment.', 'info');
+                return;
+            }
+
+            // Create a simple list of submissions for grading
+            let submissionsHtml = `<h3 class="text-lg font-semibold mb-4">Submissions for "${assignment.title}"</h3>`;
+            
+            assignmentSubmissions.forEach(submission => {
+                const grade = grades.find(g => g.assignmentId === assignmentId && g.studentId === submission.studentId);
+                submissionsHtml += `
+                    <div class="bg-white p-4 rounded-lg border mb-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-medium">${submission.studentName}</h4>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-500">Submitted: ${new Date(submission.submittedAt).toLocaleDateString()}</span>
+                                ${grade ? `<span class="text-green-600 font-medium">Graded: ${grade.score}/${assignment.points}</span>` : `
+                                    <button class="grade-submission-btn bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm transition-colors" data-submission-id="${submission.id}">
+                                        Grade
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                        <p class="text-gray-700 bg-gray-50 p-3 rounded">${submission.content}</p>
+                    </div>
+                `;
+            });
+
+            // Show in assignments tab (simple approach)
+            const assignmentsList = document.getElementById('assignmentsList');
+            const submissionsDiv = document.createElement('div');
+            submissionsDiv.className = 'mt-6 p-4 bg-blue-50 rounded-lg';
+            submissionsDiv.innerHTML = submissionsHtml + `
+                <button class="close-submissions-btn bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg mt-4 transition-colors">
+                    Close
+                </button>
+            `;
+            
+            submissionsDiv.querySelector('.close-submissions-btn').addEventListener('click', () => {
+                submissionsDiv.remove();
+            });
+            
+            submissionsDiv.querySelectorAll('.grade-submission-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const submissionId = parseInt(e.target.dataset.submissionId);
+                    currentSubmission = submissions.find(s => s.id === submissionId);
+                    currentAssignment = assignment;
+                    showGradeModal();
+                });
+            });
+            
+            assignmentsList.appendChild(submissionsDiv);
+        }
+
+        function showGradeModal() {
+            document.getElementById('submissionContent').innerHTML = `
+                <h4 class="font-medium mb-2">Submission by ${currentSubmission.studentName}</h4>
+                <p class="text-gray-700">${currentSubmission.content}</p>
+            `;
+            document.getElementById('maxPoints').textContent = currentAssignment.points;
+            document.getElementById('assignmentGrade').max = currentAssignment.points;
+            showModal('gradeAssignmentModal');
+        }
+
+        function handleGradeAssignment(e) {
+            e.preventDefault();
+            const score = parseInt(document.getElementById('assignmentGrade').value);
+            const feedback = document.getElementById('gradeFeedback').value;
+
+            const newGrade = {
+                id: Date.now(),
+                assignmentId: currentAssignment.id,
+                studentId: currentSubmission.studentId,
+                score: score,
+                maxScore: currentAssignment.points,
+                feedback: feedback,
+                gradedBy: currentUser.id,
+                gradedAt: new Date().toISOString()
+            };
+
+            grades.push(newGrade);
+            hideModal('gradeAssignmentModal');
+            showNotification('Grade submitted successfully!');
+            loadCourseAssignments();
+            loadCourseGrades();
+            updateTeacherDashboard();
+            
+            // Reset form
+            document.getElementById('gradeAssignmentForm').reset();
+        }
+
+        function loadCourseStudents() {
+            const studentsList = document.getElementById('studentsList');
+            
+            if (currentCourse.students.length === 0) {
+                studentsList.innerHTML = '<p class="text-gray-500 text-center py-8">No students enrolled yet.</p>';
+                return;
+            }
+
+            studentsList.innerHTML = '';
+            currentCourse.students.forEach(student => {
+                const studentCard = document.createElement('div');
+                studentCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200';
+                studentCard.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-800">${student.name}</h4>
+                            <p class="text-gray-600">${student.email}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">Enrolled Student</p>
+                        </div>
+                    </div>
+                `;
+                studentsList.appendChild(studentCard);
+            });
+        }
+
+        function loadCourseGrades() {
+            const courseGrades = grades.filter(g => {
+                const assignment = assignments.find(a => a.id === g.assignmentId);
+                return assignment && assignment.courseId === currentCourse.id;
+            });
+            
+            const gradesList = document.getElementById('gradesList');
+            
+            if (courseGrades.length === 0) {
+                gradesList.innerHTML = '<p class="text-gray-500 text-center py-8">No grades available yet.</p>';
+                return;
+            }
+
+            gradesList.innerHTML = '';
+            courseGrades.forEach(grade => {
+                const assignment = assignments.find(a => a.id === grade.assignmentId);
+                const student = currentCourse.students.find(s => s.id === grade.studentId);
+                
+                if (assignment && student) {
+                    const gradeCard = document.createElement('div');
+                    gradeCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200';
+                    gradeCard.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">${student.name}</h4>
+                                <p class="text-gray-600">${assignment.title}</p>
+                                ${grade.feedback ? `<p class="text-sm text-gray-500 mt-2">Feedback: ${grade.feedback}</p>` : ''}
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-bold text-blue-600">${grade.score}/${grade.maxScore}</p>
+                                <p class="text-sm text-gray-500">${Math.round((grade.score / grade.maxScore) * 100)}%</p>
+                            </div>
+                        </div>
+                    `;
+                    gradesList.appendChild(gradeCard);
+                }
+            });
+        }
+
+        function loadCourseDiscussion() {
+            const courseDiscussions = discussions.filter(d => d.courseId === currentCourse.id);
+            const discussionList = document.getElementById('discussionList');
+            
+            if (courseDiscussions.length === 0) {
+                discussionList.innerHTML = '<p class="text-gray-500 text-center py-8">No discussions yet. Start the conversation!</p>';
+                return;
+            }
+
+            discussionList.innerHTML = '';
+            courseDiscussions.forEach(discussion => {
+                const discussionCard = document.createElement('div');
+                discussionCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200';
+                discussionCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-gray-800">${discussion.authorName}</h4>
+                        <span class="text-sm text-gray-500">${new Date(discussion.createdAt).toLocaleDateString()}</span>
+                    </div>
+                    <p class="text-gray-700">${discussion.content}</p>
+                `;
+                discussionList.appendChild(discussionCard);
+            });
+        }
+
+        function postDiscussion() {
+            const content = document.getElementById('discussionInput').value.trim();
+            if (!content) return;
+
+            const newDiscussion = {
+                id: Date.now(),
+                courseId: currentCourse.id,
+                authorId: currentUser.id,
+                authorName: currentUser.name,
+                content: content,
+                createdAt: new Date().toISOString()
+            };
+
+            discussions.push(newDiscussion);
+            document.getElementById('discussionInput').value = '';
+            loadCourseDiscussion();
+            showNotification('Discussion posted successfully!');
+        }
+
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.course-tab').forEach(tab => {
+                tab.classList.remove('active', 'border-blue-500', 'text-blue-600');
+                tab.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active', 'border-blue-500', 'text-blue-600');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.remove('border-transparent', 'text-gray-500');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            document.getElementById(`${tabName}Tab`).classList.remove('hidden');
+        }
+
+        function updateStudentDashboard() {
+            const myEnrollments = enrollments.filter(e => e.studentId === currentUser.id);
+            const mySubmissions = submissions.filter(s => s.studentId === currentUser.id);
+            const myGrades = grades.filter(g => g.studentId === currentUser.id);
+            
+            // Update stats
+            document.getElementById('enrolledCount').textContent = myEnrollments.length;
+            
+            // Calculate pending assignments
+            const enrolledCourseIds = myEnrollments.map(e => e.courseId);
+            const availableAssignments = assignments.filter(a => enrolledCourseIds.includes(a.courseId));
+            const submittedAssignmentIds = mySubmissions.map(s => s.assignmentId);
+            const pendingCount = availableAssignments.filter(a => !submittedAssignmentIds.includes(a.id)).length;
+            
+            document.getElementById('pendingAssignments').textContent = pendingCount;
+            document.getElementById('completedAssignments').textContent = mySubmissions.length;
+            
+            // Calculate average grade
+            if (myGrades.length > 0) {
+                const average = myGrades.reduce((sum, grade) => sum + (grade.score / grade.maxScore), 0) / myGrades.length;
+                document.getElementById('averageGrade').textContent = Math.round(average * 100) + '%';
+            } else {
+                document.getElementById('averageGrade').textContent = '--';
+            }
+
+            // Update my courses list
+            const myCoursesList = document.getElementById('myCoursesList');
+            if (myEnrollments.length === 0) {
+                myCoursesList.innerHTML = '<p class="text-gray-500 text-center py-8">No courses enrolled yet. Browse available courses to get started!</p>';
+            } else {
+                myCoursesList.innerHTML = '';
+                myEnrollments.forEach(enrollment => {
+                    const course = courses.find(c => c.id === enrollment.courseId);
+                    if (course) {
+                        const courseCard = document.createElement('div');
+                        courseCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200 cursor-pointer hover:bg-gray-100 transition-colors';
+                        courseCard.innerHTML = `
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800">${course.title}</h4>
+                                    <p class="text-gray-600">${course.description}</p>
+                                    <p class="text-sm text-gray-500 mt-2">Instructor: ${course.instructor}</p>
+                                </div>
+                                <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                    View Course
+                                </button>
+                            </div>
+                        `;
+                        courseCard.addEventListener('click', () => showCourseDetail(course.id));
+                        myCoursesList.appendChild(courseCard);
+                    }
+                });
+            }
+
+            // Update recent assignments
+            const recentAssignments = document.getElementById('recentAssignments');
+            const recentAssignmentsList = availableAssignments.slice(-3).reverse();
+            
+            if (recentAssignmentsList.length === 0) {
+                recentAssignments.innerHTML = '<p class="text-gray-500 text-center py-8">No assignments yet.</p>';
+            } else {
+                recentAssignments.innerHTML = '';
+                recentAssignmentsList.forEach(assignment => {
+                    const course = courses.find(c => c.id === assignment.courseId);
+                    const submission = mySubmissions.find(s => s.assignmentId === assignment.id);
+                    const grade = myGrades.find(g => g.assignmentId === assignment.id);
+                    
+                    const assignmentCard = document.createElement('div');
+                    assignmentCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200';
+                    assignmentCard.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">${assignment.title}</h4>
+                                <p class="text-gray-600">${course.title}</p>
+                                <p class="text-sm text-gray-500">Due: ${new Date(assignment.dueDate).toLocaleDateString()}</p>
+                            </div>
+                            <div class="text-right">
+                                ${submission ? (grade ? `<span class="text-green-600 font-medium">Grade: ${grade.score}/${assignment.points}</span>` : '<span class="text-orange-600 font-medium">Submitted</span>') : '<span class="text-red-600 font-medium">Pending</span>'}
+                            </div>
+                        </div>
+                    `;
+                    recentAssignments.appendChild(assignmentCard);
+                });
+            }
+        }
+
+        function updateTeacherDashboard() {
+            const myCourses = courses.filter(c => c.instructorId === currentUser.id);
+            const myAssignments = assignments.filter(a => a.createdBy === currentUser.id);
+            const totalStudents = myCourses.reduce((sum, course) => sum + course.students.length, 0);
+            const pendingGrades = submissions.filter(s => {
+                const assignment = assignments.find(a => a.id === s.assignmentId && a.createdBy === currentUser.id);
+                const hasGrade = grades.some(g => g.assignmentId === s.assignmentId && g.studentId === s.studentId);
+                return assignment && !hasGrade;
+            }).length;
+
+            // Update stats
+            document.getElementById('teacherCourseCount').textContent = myCourses.length;
+            document.getElementById('totalStudents').textContent = totalStudents;
+            document.getElementById('totalAssignments').textContent = myAssignments.length;
+            document.getElementById('pendingGrades').textContent = pendingGrades;
+
+            // Update courses list
+            const teacherCoursesList = document.getElementById('teacherCoursesList');
+            if (myCourses.length === 0) {
+                teacherCoursesList.innerHTML = '<p class="text-gray-500 text-center py-8">No courses created yet. Create your first course to get started!</p>';
+            } else {
+                teacherCoursesList.innerHTML = '';
+                myCourses.forEach(course => {
+                    const courseCard = document.createElement('div');
+                    courseCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200 cursor-pointer hover:bg-gray-100 transition-colors';
+                    courseCard.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">${course.title}</h4>
+                                <p class="text-gray-600">${course.description}</p>
+                                <p class="text-sm text-gray-500 mt-2">${course.students.length} students enrolled</p>
+                            </div>
+                            <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                Manage Course
+                            </button>
+                        </div>
+                    `;
+                    courseCard.addEventListener('click', () => showCourseDetail(course.id));
+                    teacherCoursesList.appendChild(courseCard);
+                });
+            }
+
+            // Update recent submissions
+            const recentSubmissions = document.getElementById('recentSubmissions');
+            const mySubmissions = submissions.filter(s => {
+                const assignment = assignments.find(a => a.id === s.assignmentId);
+                return assignment && assignment.createdBy === currentUser.id;
+            }).slice(-3).reverse();
+
+            if (mySubmissions.length === 0) {
+                recentSubmissions.innerHTML = '<p class="text-gray-500 text-center py-8">No submissions yet.</p>';
+            } else {
+                recentSubmissions.innerHTML = '';
+                mySubmissions.forEach(submission => {
+                    const assignment = assignments.find(a => a.id === submission.assignmentId);
+                    const course = courses.find(c => c.id === assignment.courseId);
+                    const grade = grades.find(g => g.assignmentId === submission.assignmentId && g.studentId === submission.studentId);
+                    
+                    const submissionCard = document.createElement('div');
+                    submissionCard.className = 'bg-gray-50 rounded-lg p-4 border border-gray-200';
+                    submissionCard.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">${submission.studentName}</h4>
+                                <p class="text-gray-600">${assignment.title} - ${course.title}</p>
+                                <p class="text-sm text-gray-500">Submitted: ${new Date(submission.submittedAt).toLocaleDateString()}</p>
+                            </div>
+                            <div class="text-right">
+                                ${grade ? `<span class="text-green-600 font-medium">Graded: ${grade.score}/${assignment.points}</span>` : '<span class="text-orange-600 font-medium">Needs Grading</span>'}
+                            </div>
+                        </div>
+                    `;
+                    recentSubmissions.appendChild(submissionCard);
+                });
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f56cac930b17b2',t:'MTc2MDU5NTM1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
